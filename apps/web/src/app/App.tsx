@@ -6,8 +6,10 @@ import { useDemoAuth } from '../modules/auth/hooks/useDemoAuth';
 import { RickAndMortyPage } from '../modules/api/components/RickAndMortyPage.tsx';
 import Addition from '../modules/addition/components/Addition';
 import Calculator from '../modules/calculator/components/Calculator';
+import { useTranslate } from '../i18n/translations';
 
 export default function App() {
+  const t = useTranslate();
   const { isAuthenticated, login, logout } = useDemoAuth();
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
 
@@ -53,14 +55,14 @@ export default function App() {
               onClick={() => navigate('/')}
               type="button"
             >
-              &larr; Volver al panel
+              &larr; {t('Volver al panel')}
             </button>
             <button
               className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
               onClick={logout}
               type="button"
             >
-              Cerrar sesión
+              {t('Cerrar sesión')}
             </button>
           </div>
         </header>
