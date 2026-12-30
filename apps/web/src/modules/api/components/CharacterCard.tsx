@@ -1,5 +1,6 @@
 import type { Character } from '../model/rickAndMorty.ts';
 import { STATUS_DOT_CLASS } from './statusStyles.ts';
+import { useTranslate } from '../../../i18n/translations';
 
 interface CharacterCardProps {
   character: Character;
@@ -10,6 +11,8 @@ interface CharacterCardProps {
  * Displays a compact summary card for a Rick & Morty character.
  */
 export function CharacterCard({ character, onSelect }: CharacterCardProps) {
+  const t = useTranslate();
+
   return (
     <button
       type="button"
@@ -41,7 +44,7 @@ export function CharacterCard({ character, onSelect }: CharacterCardProps) {
         </div>
 
         <p className="mt-auto pt-1 text-xs font-medium text-emerald-700 transition sm:opacity-0 sm:group-hover:opacity-100">
-          Click for full details &rarr;
+          {t('Ver todos los detalles')} &rarr;
         </p>
       </div>
     </button>
