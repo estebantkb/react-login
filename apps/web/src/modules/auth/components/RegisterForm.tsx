@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { registerSchema, type RegisterFormValues } from '../model/registerSchema'
+import { useTranslate } from '../../../i18n/translations'
 
 const fields = [
   { name: 'name', label: 'Nombre completo', type: 'text', placeholder: 'Tu nombre' },
@@ -11,6 +12,7 @@ const fields = [
 ] as const
 
 export function RegisterForm() {
+  const t = useTranslate()
   const [submittedName, setSubmittedName] = useState('')
   const {
     register,
@@ -34,9 +36,9 @@ export function RegisterForm() {
     <>
       {submittedName ? (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5" role="status">
-          <h2 className="font-semibold text-emerald-900">¡Gracias, {submittedName}!</h2>
+          <h2 className="font-semibold text-emerald-900">{t('Gracias')}, {submittedName}</h2>
           <p className="mt-2 text-sm leading-6 text-emerald-800">
-            El formulario se validó correctamente. Esta práctica no guarda cuentas todavía.
+            {t('El formulario se validó correctamente. Esta práctica no guarda cuentas todavía.')}
           </p>
         </div>
       ) : (
@@ -47,7 +49,7 @@ export function RegisterForm() {
             return (
               <div key={field.name}>
                 <label className="mb-1.5 block text-sm font-semibold text-slate-700" htmlFor={field.name}>
-                  {field.label}
+                  {t(field.label)}
                 </label>
                 <input
                   autoComplete={field.name === 'name' ? 'name' : field.name === 'email' ? 'email' : 'new-password'}
@@ -57,7 +59,7 @@ export function RegisterForm() {
                       : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
                   }`}
                   id={field.name}
-                  placeholder={field.placeholder}
+                  placeholder={t(field.placeholder)}
                   type={field.type}
                   {...register(field.name)}
                   aria-describedby={error ? `${field.name}-error` : undefined}
@@ -65,7 +67,7 @@ export function RegisterForm() {
                 />
                 {error?.message && (
                   <p className="mt-1.5 text-sm text-rose-700" id={`${field.name}-error`}>
-                    {error.message}
+                    {t(error.message)}
                   </p>
                 )}
               </div>
@@ -76,7 +78,7 @@ export function RegisterForm() {
             className="w-full rounded-xl bg-indigo-600 px-5 py-3.5 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200"
             type="submit"
           >
-            Crear cuenta
+            {t('Crear cuenta')}
           </button>
         </form>
       )}

@@ -1,10 +1,12 @@
 import { RegisterForm } from '../modules/auth/components/RegisterForm'
+import { useTranslate } from '../i18n/translations'
 
 type RegisterPageProps = {
   onBack: () => void
 }
 
 export function RegisterPage({ onBack }: RegisterPageProps) {
+  const t = useTranslate()
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-10">
       <div aria-hidden="true" className="pointer-events-none absolute -left-36 -top-40 h-96 w-96 rounded-full bg-indigo-200/50 blur-3xl" />
@@ -16,12 +18,12 @@ export function RegisterPage({ onBack }: RegisterPageProps) {
           onClick={onBack}
           type="button"
         >
-          <span aria-hidden="true">←</span> Volver al inicio de sesión
+          <span aria-hidden="true">←</span> {t('Volver al inicio de sesión')}
         </button>
-        <p className="text-sm font-semibold text-indigo-600">Únete a nuestro proyecto</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Crear cuenta</h1>
+        <p className="text-sm font-semibold text-indigo-600">{t('Únete a nuestro proyecto')}</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{t('Crear cuenta')}</h1>
         <p className="mb-7 mt-2 text-sm leading-6 text-slate-500">
-          Completa tus datos para probar el formulario de registro.
+          {t('Completa tus datos para probar el formulario de registro.')}
         </p>
         <RegisterForm />
       </section>

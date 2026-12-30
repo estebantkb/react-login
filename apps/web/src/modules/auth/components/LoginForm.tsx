@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslate } from '../../../i18n/translations'
 
 type LoginFormProps = {
   onLogin: (username: string, password: string) => boolean
 }
 
 export function LoginForm({ onLogin }: LoginFormProps) {
+  const t = useTranslate()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -24,7 +26,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
     <form className="space-y-5" onSubmit={handleSubmit}>
       <div>
         <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="username">
-          Usuario
+          {t('Usuario')}
         </label>
         <input
           autoComplete="username"
@@ -32,7 +34,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
           id="username"
           name="username"
           onChange={(event) => setUsername(event.target.value)}
-          placeholder="Ingresa tu usuario"
+          placeholder={t('Ingresa tu usuario')}
           required
           value={username}
         />
@@ -40,7 +42,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
 
       <div>
         <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="password">
-          Contraseña
+          {t('Contraseña')}
         </label>
         <input
           autoComplete="current-password"
@@ -48,7 +50,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
           id="password"
           name="password"
           onChange={(event) => setPassword(event.target.value)}
-          placeholder="Ingresa tu contraseña"
+          placeholder={t('Ingresa tu contraseña')}
           required
           type="password"
           value={password}
@@ -57,7 +59,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
 
       {error && (
         <p className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
-          {error}
+          {t(error)}
         </p>
       )}
 
@@ -65,7 +67,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
         className="group flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3.5 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-0.5 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200"
         type="submit"
       >
-        Entrar al panel
+        {t('Entrar al panel')}
         <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span>
       </button>
 
