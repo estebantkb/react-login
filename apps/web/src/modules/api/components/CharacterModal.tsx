@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { Character } from '../model/rickAndMorty.ts';
 import { STATUS_DOT_CLASS } from './statusStyles.ts';
+import { useTranslate } from '../../../i18n/translations';
 
 interface CharacterModalProps {
   character: Character | null;
@@ -25,7 +26,7 @@ function formatCreatedDate(isoDate: string): string {
     return isoDate;
   }
 
-  return parsed.toLocaleDateString('en-US', {
+  return parsed.toLocaleDateString(document.documentElement.lang, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -36,6 +37,8 @@ function formatCreatedDate(isoDate: string): string {
  * Popup modal showing all available details for a selected character.
  */
 export function CharacterModal({ character, onClose }: CharacterModalProps) {
+  const t = useTranslate();
+
   useEffect(() => {
     if (!character) {
       return;
@@ -59,13 +62,13 @@ export function CharacterModal({ character, onClose }: CharacterModalProps) {
 
   const detailRows = [
     { label: 'ID', value: `#${character.id}` },
-    { label: 'Species', value: character.species },
-    { label: 'Type', value: character.type || 'N/A' },
-    { label: 'Gender', value: character.gender },
-    { label: 'Origin', value: character.origin.name },
-    { label: 'Last Location', value: character.location.name },
-    { label: 'Episodes Count', value: String(character.episode.length) },
-    { label: 'Created', value: formatCreatedDate(character.created) },
+    { label: t('Especie'), value: character.species },
+    { label: t('Tipo'), value: character.type || 'N/A' },
+    { label: t('Género'), value: character.gender },
+    { label: t('Origen'), value: character.origin.name },
+    { label: t('Última ubicación'), value: character.location.name },
+    { label: t('Cantidad de episodios'), value: String(character.episode.length) },
+    { label: t('Creado'), value: formatCreatedDate(character.created) },
   ];
 
   return (
@@ -83,7 +86,7 @@ export function CharacterModal({ character, onClose }: CharacterModalProps) {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close popup"
+          aria-label={t('Cerrar ventana')}
           className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-lg font-bold text-slate-700 shadow ring-1 ring-slate-200 transition hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
         >
           &times;
@@ -132,7 +135,7 @@ export function CharacterModal({ character, onClose }: CharacterModalProps) {
 
             <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm">
               <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                Appears in Episodes
+                {t('Aparece en los episodios')}
               </p>
               <p className="mt-1 max-h-24 overflow-y-auto break-words text-xs leading-relaxed text-slate-700">
                 {getEpisodeNumbers(character.episode)}

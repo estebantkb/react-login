@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
+import { useTranslate } from '../../../i18n/translations';
 
 /** Suma dos números y muestra el resultado. */
 export default function Addition() {
+  const t = useTranslate();
   const [firstNumber, setFirstNumber] = useState('');
   const [secondNumber, setSecondNumber] = useState('');
   const [result, setResult] = useState<number | null>(null);
@@ -42,8 +44,8 @@ export default function Addition() {
   return (
     <div className="w-full max-w-md mx-auto bg-white rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-8 transition-all hover:shadow-2xl">
       <div className="mb-6 border-b border-slate-100 pb-4">
-        <h2 className="text-2xl font-bold text-slate-800 tracking-tight">Suma de dos números</h2>
-        <p className="mt-0.5 text-sm text-slate-500">Ingresa los valores para calcular la suma</p>
+        <h2 className="text-2xl font-bold text-slate-800 tracking-tight">{t('Suma de dos números')}</h2>
+        <p className="mt-0.5 text-sm text-slate-500">{t('Ingresa los valores para calcular la suma')}</p>
       </div>
 
       <form onSubmit={handleSum} className="space-y-5">
@@ -58,7 +60,7 @@ export default function Addition() {
               step="any"
               value={firstNumber}
               onChange={(event) => setFirstNumber(event.target.value)}
-              placeholder="Ej: 15"
+              placeholder={`${t('Ej:')} 15`}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all shadow-sm"
             />
           </div>
@@ -73,7 +75,7 @@ export default function Addition() {
               step="any"
               value={secondNumber}
               onChange={(event) => setSecondNumber(event.target.value)}
-              placeholder="Ej: 27"
+              placeholder={`${t('Ej:')} 27`}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all shadow-sm"
             />
           </div>
@@ -81,7 +83,7 @@ export default function Addition() {
 
         {error && (
           <div role="alert" className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs font-medium text-rose-700">
-            {error}
+            {t(error)}
           </div>
         )}
 
@@ -90,7 +92,7 @@ export default function Addition() {
             type="submit"
             className="col-span-2 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold rounded-xl shadow-md hover:shadow-indigo-200 transition-all flex items-center justify-center cursor-pointer"
           >
-            Sumar
+            {t('Sumar')}
           </button>
 
           <button
@@ -98,13 +100,13 @@ export default function Addition() {
             onClick={handleReset}
             className="col-span-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 font-semibold rounded-xl transition-all cursor-pointer"
           >
-            Limpiar
+            {t('Limpiar')}
           </button>
         </div>
 
         <div className="mt-6 p-4 rounded-xl bg-gradient-to-r from-slate-50 to-indigo-50/40 border border-slate-200/80">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Resultado</span>
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">{t('Resultado')}</span>
             {result !== null && (
               <span className="text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
                 {firstNumber} + {secondNumber}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslate } from '../../../i18n/translations';
 
 type Operation = '+' | '−' | '×' | '÷';
 type CalculationResult = { value: number } | { error: string };
@@ -50,6 +51,7 @@ function calculate(left: number, right: number, operation: Operation): Calculati
 }
 
 export default function Calculator() {
+  const t = useTranslate();
   const [display, setDisplay] = useState('0');
   const [expression, setExpression] = useState('');
   // Guarda el primer número y la operación mientras se ingresa el segundo.
@@ -170,7 +172,7 @@ export default function Calculator() {
 
   return (
     <section className="mx-auto w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5">
-      <h1 className="sr-only">Calculadora</h1>
+      <h1 className="sr-only">{t('Calculadora')}</h1>
 
       <div
         aria-live="polite"
@@ -186,7 +188,7 @@ export default function Calculator() {
 
       {error && (
         <p role="alert" className="mb-3 text-center text-sm font-medium text-rose-600">
-          {error}
+          {t(error)}
         </p>
       )}
 
@@ -196,7 +198,7 @@ export default function Calculator() {
           <button
             key={label}
             type="button"
-            aria-label={ariaLabel ?? label}
+            aria-label={t(ariaLabel ?? label)}
             onClick={onClick}
             className={keyClasses[style]}
           >
